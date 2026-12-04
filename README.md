@@ -44,3 +44,11 @@ Modules share the addon namespace and never call each other's UI directly. They 
 
 ## Tests
 `cd tests && npm install && npm test` lints every file and runs the addon headless against stubbed game functions.
+
+## Releasing
+Releases are built and uploaded by [BigWigsMods/packager](https://github.com/BigWigsMods/packager) (`.github/workflows/release.yml`):
+1. Add the version's notes at the top of `CHANGELOG.md`. The packager uses it as the CurseForge changelog.
+2. Push a tag: `v1.2.1` uploads a release, and a tag containing `beta` or `alpha` uploads that file type (e.g. `v1.2.1-beta1`).
+3. The workflow runs the tests, fills `@project-version@` in the `.toc` from the tag, leaves out the files listed in `.pkgmeta`, and uploads to CurseForge (project 1810319, WoW Forever) and GitHub Releases.
+
+Needs the repo secret `CF_API_TOKEN`, a CurseForge API token.
