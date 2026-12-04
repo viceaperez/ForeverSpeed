@@ -69,11 +69,16 @@ end)
 
 ns.On("TICK", function(s)
 	if not frame:IsShown() then return end
-	local units = ns.db.units
-	rowMe:SetText(F.Speed(s.me, units))
+	local units, reason = ns.db.units, ns.Restrictions:Reason()
+	-- rows may get secret text (hidden speeds); nothing here reads it back or measures it
+	rowMe:SetText(F.Display(s.me, s.meHidden, units, reason))
 	if s.hasTarget then
-		rowTg:SetText(F.Speed(s.tg, units))
-		rowDelta:SetText((F.Delta(s.me, s.tg, units, true)))
+		rowTg:SetText(F.Display(s.tg, s.tgHidden, units, reason))
+		if s.me ~= nil and s.tg ~= nil then
+			rowDelta:SetText((F.Delta(s.me, s.tg, units, true)))
+		else
+			rowDelta:SetText(F.Missing(reason))
+		end
 	else
 		rowTg:SetText("|cff808080no target|r")
 		rowDelta:SetText("")

@@ -14,7 +14,7 @@ Speedometer addon for **WoW: Forever**. It shows your speed, your target's speed
 - **Secret values**: Forever's client can hide some values from addons. When that happens, target speed shows `--`. Your own speed then falls back to being measured from your position, which works in the open world only.
 
 ## Commands
-`/fspeed` opens settings. Also: `show | hide | toggle | lock | unlock | minimap | units | mode | scale <0.5-3> | reset`
+`/fspeed` opens settings. Also: `show | hide | toggle | lock | unlock | minimap | units | mode | scale <0.5-3> | reset | debug`
 
 ## Install
 Copy the `ForeverSpeed` folder to `World of Warcraft\_forever_\Interface\AddOns\`.

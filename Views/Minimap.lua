@@ -51,7 +51,7 @@ end
 
 button:SetScript("OnDragStart", function(self)
 	self:SetScript("OnUpdate", DragUpdate)
-	GameTooltip:Hide()
+	_G.ForeverSpeedTooltip:Hide() -- created below, at load
 end)
 button:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
 button:SetScript("OnClick", function(_, mouse)
@@ -63,12 +63,15 @@ local HINTS = {
 	"|cffeda55fLeft-click|r: settings   |cffeda55fRight-click|r: toggle display",
 	"|cffeda55fDrag|r: move button",
 }
+-- Our own tooltip frame, not GameTooltip: SetOwner from addon code taints GameTooltip and
+-- may blank the next unit tooltip in instances (knowledge/14c §7.1).
+local tip = CreateFrame("GameTooltip", "ForeverSpeedTooltip", UIParent, "GameTooltipTemplate")
 button:SetScript("OnEnter", function(self)
-	GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-	ns.ShowTooltip(GameTooltip, HINTS)
-	GameTooltip:Show()
+	tip:SetOwner(self, "ANCHOR_LEFT")
+	ns.ShowTooltip(tip, HINTS)
+	tip:Show()
 end)
-button:SetScript("OnLeave", function() GameTooltip:Hide() end)
+button:SetScript("OnLeave", function() tip:Hide() end)
 
 ns.On("INIT", Apply)
 ns.On("LOGIN", Apply) -- Minimap size is final now

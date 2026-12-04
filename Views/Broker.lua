@@ -1,5 +1,7 @@
 -- Broker: LibDataBroker data source. Titan Panel (or any LDB display) shows it.
 -- Builds its text from the titan.* settings and publishes it as BROKER_TEXT.
+-- Only readable numbers go here, never hidden (secret) ones: LibDataBroker compares each
+-- new text with the old one and Titan measures it, both of which error on secrets.
 
 local _, ns = ...
 local F = ns.Format
@@ -23,6 +25,12 @@ local function BuildText(s)
 	end
 	if n == 0 then
 		return s.hasTarget and F.DASH or "|cff808080no target|r"
+	end
+	-- everything shown is missing because the game hides it: say so once instead of "-- | -- | --"
+	local reason = ns.Restrictions:Reason()
+	if reason then
+		local anyValue = (t.showMe and s.me ~= nil) or (s.hasTarget and t.showTarget and s.tg ~= nil)
+		if not anyValue then return F.Missing(reason) end
 	end
 	return table.concat(parts, t.labels and "  " or " | ", 1, n)
 end

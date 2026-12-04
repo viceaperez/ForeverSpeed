@@ -34,12 +34,13 @@ local commands = {
 		if not v then return false end
 		ns.Set("scale", math.max(ns.SCALE.min, math.min(ns.SCALE.max, v)))
 	end,
+	debug = function() ns.Fire("TOGGLE_DEBUG") end,
 	reset = function()
 		ns.Fire("RESET_POSITION"); ns.Set("scale", 1)
 	end,
 }
 
-local USAGE = "/fspeed (settings) | show | hide | toggle | lock | unlock | minimap | units | mode | scale <0.5-3> | reset"
+local USAGE = "/fspeed (settings) | show | hide | toggle | lock | unlock | minimap | units | mode | scale <0.5-3> | reset | debug"
 
 SLASH_FOREVERSPEED1 = "/fspeed"
 SLASH_FOREVERSPEED2 = "/foreverspeed"

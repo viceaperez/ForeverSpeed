@@ -29,7 +29,7 @@ Units: **% of run speed**, **yards/second**, or **both**.
 Open with `/fspeed`, the minimap button, **Alt-click** on the Titan plugin, or **Options → AddOns → ForeverSpeed**.
 
 ### Commands
-`/fspeed` opens settings. Also: `show | hide | toggle | lock | unlock | minimap | units | mode | scale <0.5-3> | reset`
+`/fspeed` opens settings. Also: `show | hide | toggle | lock | unlock | minimap | units | mode | scale <0.5-3> | reset | debug`
 
 ### Notes
 - Built for the Forever client (interface 16001). Titan Panel is optional.

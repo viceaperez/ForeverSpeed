@@ -43,6 +43,39 @@ function F.Speed(v, units)
 	return Units(units).value(v)
 end
 
+-- A hidden (secret) speed as display text, in yd/s: addon code can't do arithmetic on it,
+-- so % is impossible. The result may itself be secret: only pass it to SetText /
+-- AddLine / AddDoubleLine, never compare, measure or store it. nil when nothing works.
+local function TryFormat(v)
+	return ("|cffb0b0b0%.1f yd/s|r"):format(v)
+end
+function F.Hidden(v)
+	if type(v) ~= "number" then return nil end -- type() is safe on secrets; == may not be
+	local ok, text = pcall(TryFormat, v)
+	if ok then return text end
+	local round = C_StringUtil and C_StringUtil.RoundToNearestString
+	if round then
+		ok, text = pcall(round, v)  -- documented as accepting secrets from addon code
+		if ok then return text end
+	end
+	return nil
+end
+
+-- what to show for a missing value: why it's hidden, or a dash
+function F.Missing(reason)
+	if reason then return "|cff808080hidden (" .. reason .. ")|r" end
+	return F.DASH
+end
+
+-- a speed for our own frames/tooltips: readable value, else the hidden one, else why it's missing.
+-- May return a secret string (see F.Hidden).
+function F.Display(v, hidden, units, reason)
+	if v ~= nil then return F.Speed(v, units) end
+	local text = F.Hidden(hidden)
+	if type(text) == "string" then return text end -- type() is safe on secrets
+	return F.Missing(reason)
+end
+
 local EVEN   = { color = "ffffff", word = "even" }
 local FASTER = { color = "20ff20", word = "you're faster" }
 local SLOWER = { color = "ff3030", word = "they're faster" }
